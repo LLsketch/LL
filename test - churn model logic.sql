@@ -11,7 +11,7 @@ with last_hibernation_entry_month as (
                   rows between unbounded preceding and 1 preceding)
             as last_hibernation_entry_month
     from customer_analytics.account_monthly
-    where reporting_month >= '2024-01-01'
+    where reporting_month >= '2025-01-01'
       and plan_category_start <> 'freemium'
 ),
 
@@ -121,4 +121,4 @@ left join metrics.fintech_metrics_monthly      as fm on am.account_id = fm.accou
 where am.reporting_month >= '2024-01-01'
   and am.plan_category_start <> 'freemium'
 and churn_flag = 'true'
-limit 50
+limit 100
